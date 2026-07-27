@@ -129,7 +129,7 @@ a:hover{color:var(--red)}
 .stamp--free{color:#85C1A0;transform:rotate(-3deg)}
 /* itinerary password gate */
 .plan-wrap{position:relative}
-.lock-screen{position:absolute;inset:0;background:var(--green-deep);z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:3rem 1.5rem;min-height:420px}
+.lock-screen{position:absolute;inset:0;background:var(--green-deep);z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:3rem 1.5rem;min-height:100%}
 .terminal{border:3px solid var(--gold);padding:2.25rem 2rem 1.75rem;max-width:480px;width:100%;text-align:center;position:relative;background:rgba(12,26,21,.8)}
 .terminal::before{content:"● ● ●";font-size:.5rem;letter-spacing:.5em;color:rgba(224,163,46,.5);display:block;text-align:left;margin-bottom:1.25rem}
 .terminal-badge{display:inline-block;font-family:var(--data);font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);border:2px solid var(--red);padding:.28rem .6rem;margin-bottom:1rem}
@@ -411,7 +411,7 @@ a.chip--book:hover{background:var(--green-deep);border-color:var(--green-deep);c
       </div>
 
       <!-- UNLOCKED CONTENT -->
-      <div id="plan-content" style="display:none">
+      <div id="plan-content" style="visibility:hidden">
         <div class="unlock-banner" id="unlock-banner">✔ Welcome to the Circle of Trust · What you read here stays here</div>
         <div class="daybar" role="tablist" aria-label="Choose a day" id="daybar"></div>
         <div id="daypanels"></div>
@@ -901,11 +901,12 @@ document.getElementById('stay-cards').innerHTML = infoCards(DATA.stay);
     "Are you Andy? Close the tab, Andy."
   ];
 
+  let built = false;
   function unlock(){
     lock.style.display = 'none';
-    plan.style.display = 'block';
+    plan.style.visibility = 'visible';
     banner.style.display = 'block';
-    buildItinerary();
+    if(!built){ buildItinerary(); built = true; }
   }
 
   function check(){
