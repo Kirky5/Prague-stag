@@ -85,7 +85,7 @@ a:hover{color:var(--red)}
 .card p{margin:0 0 .75rem}
 .card p:last-child{margin-bottom:0}
 /* andy snr da card */
-.da-card{margin-top:var(--gap)}
+.da-card{grid-column:1;grid-row:2}
 .da-photo{margin:0 0 .85rem;border:3px solid var(--green-deep);box-shadow:4px 4px 0 var(--gold);overflow:hidden;aspect-ratio:16/9}
 .da-photo img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
 /* groom */
@@ -233,6 +233,7 @@ a.chip--book:hover{background:var(--green-deep);border-color:var(--green-deep);c
   .pass-stub::before{left:0;right:0;top:0;bottom:auto;width:auto;height:14px;transform:translateY(-50%);background-image:radial-gradient(circle at 7px 7px,var(--mat) 0 5px,transparent 5.5px);background-size:20px 14px;background-repeat:repeat-x}
   .dossier{grid-template-columns:1fr}
   .mugshot{aspect-ratio:16/9}
+  .da-card{grid-column:auto;grid-row:auto}
   .photo-grid{grid-template-columns:1fr}
   .photo-aside{flex-direction:column}
   .photo-aside img{height:220px;width:100%;object-fit:cover}
@@ -311,18 +312,8 @@ a.chip--book:hover{background:var(--green-deep);border-color:var(--green-deep);c
       <h2>The Groom</h2>
     </div>
     <div class="dossier">
-      <div>
-        <div class="mugshot">
-          <img src="andy.jpg" alt="Andy Jess — The Groom">
-        </div>
-        <div class="card da-card">
-          <h3>The Da — Andy Snr</h3>
-          <div class="da-photo">
-            <img src="andy-snr.jpg" alt="Andy Snr — with Andy's hair">
-          </div>
-          <blockquote class="bio-quote" style="font-size:1.05rem">"I've heard that the strippers in Prague are gorgeous, I'll have to make an effort, I might even wash my hat."<cite>— Andy Snr, on his Prague preparations</cite></blockquote>
-          <p style="font-size:.87rem;color:var(--ink-soft);margin:0">He has also purchased a new pair of brown brogues for the occasion. The man is pulling out all the stops.</p>
-        </div>
+      <div class="mugshot">
+        <img src="andy.jpg" alt="Andy Jess — The Groom">
       </div>
       <div>
         <div class="card" style="margin-bottom:var(--gap)">
@@ -338,6 +329,14 @@ a.chip--book:hover{background:var(--green-deep);border-color:var(--green-deep);c
           <h3>Official Ratings</h3>
           <div id="stats"></div>
         </div>
+      </div>
+      <div class="card da-card">
+        <h3>The Da — Andy Snr</h3>
+        <div class="da-photo">
+          <img src="andy-snr.jpg" alt="Andy Snr — with Andy's hair">
+        </div>
+        <blockquote class="bio-quote" style="font-size:1.05rem">"I've heard that the strippers in Prague are gorgeous, I'll have to make an effort, I might even wash my hat."<cite>— Andy Snr, on his Prague preparations</cite></blockquote>
+        <p style="font-size:.87rem;color:var(--ink-soft);margin:0">He has also purchased a new pair of brown brogues for the occasion. The man is pulling out all the stops.</p>
       </div>
     </div>
   </div>
