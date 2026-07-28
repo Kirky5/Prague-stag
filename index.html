@@ -251,7 +251,6 @@ a.chip--book:hover{background:var(--green-deep);border-color:var(--green-deep);c
       <a href="#stay">The Flat</a>
       <a href="#tab">The Tab</a>
       <a href="#plan">The Plan</a>
-      <a href="#book">Book It</a>
       <a href="#rules">Rules</a>
     </div>
   </div>
@@ -427,7 +426,7 @@ a.chip--book:hover{background:var(--green-deep);border-color:var(--green-deep);c
           <div class="terminal-warn">
             <strong>Andy Jess</strong> — if you're reading this, close the tab.<br>
             You'll find out everything when you get there.<br>
-            That's the whole point, pal.
+            Dinnae be as nosy as Isa — away and mind yer ain business.
           </div>
           <div class="pw-row">
             <input class="pw-input" type="password" id="pw-input" placeholder="enter passphrase" autocomplete="off" autocorrect="off" spellcheck="false">
@@ -435,7 +434,7 @@ a.chip--book:hover{background:var(--green-deep);border-color:var(--green-deep);c
           </div>
           <p class="pw-error" id="pw-error"></p>
           <p class="terminal-hint">
-            Hint: four words · something you are now part of<br>
+            Hint: three words · no spaces · something you are now part of<br>
             Ask one of the best men if you're stuck
           </p>
         </div>
@@ -450,22 +449,6 @@ a.chip--book:hover{background:var(--green-deep);border-color:var(--green-deep);c
     </div>
   </div>
 </section>
-
-<div class="perf" aria-hidden="true" style="background-color:var(--green-deep)"></div>
-
-<!-- BOOK IT -->
-<section class="section section--dark" id="book">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Don't leave it until you get there</p>
-      <h2>Book It</h2>
-      <p>These either sell out, cost more on the day, or are cheaper online. The name beside each one is who's sorting it.</p>
-    </div>
-    <div id="book-list"></div>
-  </div>
-</section>
-
-<div class="perf perf--up" aria-hidden="true"></div>
 
 <!-- RULES + SURVIVAL -->
 <section class="section" id="rules">
@@ -831,15 +814,6 @@ const DATA = {
     }
   ],
 
-  booking: [
-    { name: "Výtopna Railway Restaurant",    why: "Thursday 19:00 for 9 lads — DONE ✅",                               owner: "Rab",  price: "Free",  url: "https://www.vytopna.cz/en/branch/prague-wenceslas-square", done: true },
-    { name: "Beer Story River Cruise",        why: "Friday 17:00 — everyone books their own. Andy's is covered by group", owner: "You",  price: "~£37",  url: "https://www.prague-boats.cz/beer-story-tour-prague-river-cruise/", done: false },
-    { name: "Slavia Prague tickets",          why: "Sat 14:00 vs Brno — buy yours now, Andy's covered by group",          owner: "TBC", price: "TBC",   url: "https://en.slavia.cz/zobraz.asp?t=vstupenky", done: false },
-    { name: "Glasgow Airport Parking",        why: "Skyport via Holiday Extras — book online, cheaper than on the day",   owner: "Rab", price: "Split", url: "https://www.holidayextras.com/", done: false },
-    { name: "Prague Castle (if going inside)","why": "Sunday — optional, cheaper to buy online in advance",              owner: "You", price: "~£15",  url: "https://www.hrad.cz/en", done: false },
-    { name: "Travel insurance",               why: "Your own responsibility. Make sure it covers a stag abroad.",          owner: "You", price: "Yours", url: "", done: false }
-  ],
-
   checklist: [
     "Kiss a stranger's bald head",
     "Hug a MILF",
@@ -1015,22 +989,6 @@ function buildItinerary(){
     });
   });
 }
-
-// Booking list
-document.getElementById('book-list').innerHTML = DATA.booking.map((b,i)=>`
-  <div class="book-item">
-    <span class="book-num">${String(i+1).padStart(2,'0')}</span>
-    <div class="book-body">
-      <h3>${esc(b.name)} <span class="owner">· ${esc(b.owner)}</span></h3>
-      <p>${esc(b.why)} — <strong>${esc(b.price)}</strong></p>
-    </div>
-    ${b.done
-      ? '<span class="chip chip--done">Done ✓</span>'
-      : b.url
-        ? `<a class="chip chip--book" href="${esc(b.url)}" target="_blank" rel="noopener">Book ↗</a>`
-        : '<span class="chip chip--cost">On you</span>'
-    }
-  </div>`).join('');
 
 // Interactive stag checklist with localStorage persistence
 (function(){
