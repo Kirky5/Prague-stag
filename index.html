@@ -230,7 +230,8 @@ a.chip--book:hover{background:var(--green-deep);border-color:var(--green-deep);c
   .dossier{grid-template-columns:1fr}
   .mugshot{aspect-ratio:16/9}
   .photo-grid{grid-template-columns:1fr}
-  .photo-aside{flex-direction:row}
+  .photo-aside{flex-direction:column}
+  .photo-aside img{height:220px;width:100%;object-fit:cover}
   .ledger .hide-sm{display:none}
   .book-item{grid-template-columns:auto 1fr}
   .book-item>a,.book-item>span{grid-column:2;justify-self:start}
@@ -275,7 +276,7 @@ a.chip--book:hover{background:var(--green-deep);border-color:var(--green-deep);c
           <span>Václav Havel, Prague</span>
         </div>
         <h1 class="hero-title">Andy's Stag Do — Prague 2026</h1>
-        <p class="hero-strap">Three days. Nine lads. One groom who claimed he didn't want a fuss. Everything you need is below — so stop asking in the group chat.</p>
+        <p class="hero-strap">Three days. Nine lads. One groom who claimed he didn't want a fuss. Everything you need — flights, the flat, the tab, and the full plan — is right here.</p>
         <dl class="fields">
           <div class="field"><dt>Passenger</dt><dd>THE GROOM</dd></div>
           <div class="field"><dt>Party size</dt><dd>9 LADS</dd></div>
@@ -315,8 +316,9 @@ a.chip--book:hover{background:var(--green-deep);border-color:var(--green-deep);c
           <h3>Andrew Jess, 32 — Failed Engineer Turned Camera Holder, Rangers FC</h3>
           <p>The smallest male in the Jess family. A mediocre runner. The undisputed owner of the biggest calves in Gourock. Andy works behind a camera at Ibrox — technically a failed engineer who found his level holding a lens — and he will tell every single person he meets this weekend within approximately 90 seconds of shaking their hand. He'll talk to absolutely anyone. It's one of his best qualities and simultaneously his most exhausting one.</p>
           <p>He slid into Karen's DMs in 2022, somehow convinced her he was worth the train journey, and they're now getting married at Enterkine on the 3rd of October. Genuinely delighted for them. The legs got him there in the end.</p>
-          <blockquote class="bio-quote">"Ample boaby."<cite>— Monty, on Andy in the planned Friday night shorts</cite></blockquote>
-          <p>He told Rab he didn't want a fuss. He told Sammy he didn't want a fuss. He has told everyone he doesn't want a fuss. He is currently ironing his Ginger Spice costume for the plane.</p>
+          <blockquote class="bio-quote">"Ample boaby."<cite>— Andy Jess, describing himself to Monty</cite></blockquote>
+          <p>That was Andy's own assessment, unprompted, in a private conversation with Monty. We will see just how ample it is in the outfits we have planned for him.</p>
+          <p>He told Rab he didn't want a fuss. He told Sammy he didn't want a fuss. He has told everyone he doesn't want a fuss. As Jack Jarvis of Craiglang once wisely put it: <em>"Haud yer wheesht."</em> We respectfully decline, Andy. The lads are taking it from here.</p>
           <p style="font-style:italic;font-size:.88rem;color:var(--ink-soft)">What happens in Prague stays in Prague. You're in the circle of trust now.</p>
         </div>
         <div class="card">
@@ -511,9 +513,10 @@ const DATA = {
     { name: "Drops 'I work at Rangers'", value: 97  },
     { name: "Biggest calves in Gourock", value: 100 },
     { name: "Looking after his da",      value: 100 },
+    { name: "Snoring when steaming",     value: 98  },
     { name: "Dance floor energy",        value: 89  },
-    { name: "Running ability",           value: 51  },
-    { name: "Knowing when to stop",      value: 14  }
+    { name: "Round-buying reliability",  value: 62  },
+    { name: "Running ability",           value: 51  }
   ],
 
   travel: [
@@ -760,6 +763,16 @@ const DATA = {
           links: []
         },
         {
+          time: "~17:00",
+          title: "OPTIONAL — Generate Rooftop Closing · Sky Lounge 360 🌇",
+          text: "A rooftop closing party running 15:00–22:00 at Sky Lounge 360, Náměstí Republiky 5, Praha 1. Fully optional — head straight here after the match if you fancy it. Views across the whole city, outdoor terrace, early bird tickets available. Those who want to go, go. Nobody is forced.",
+          links: [
+            { label: "Get tickets ↗", url: "https://www.skylounge360.cz/", book: true },
+            { label: "Find it ↗", url: "https://www.google.com/maps/search/Sky+Lounge+360+Namesti+Republiky+Prague" }
+          ],
+          cost: "Early bird tickets — check site"
+        },
+        {
           time: "19:00",
           title: "Saturday night — Wenceslas Square area",
           text: "Dinner and a big night out. Saturday in Prague looks after itself. Stay together and keep the groom in sight.",
@@ -935,12 +948,10 @@ document.getElementById('stay-cards').innerHTML = infoCards(DATA.stay);
     "Are you Andy? Close the tab, Andy."
   ];
 
-  let built = false;
   function unlock(){
     lock.style.display = 'none';
     plan.style.visibility = 'visible';
     banner.style.display = 'block';
-    if(!built){ buildItinerary(); built = true; }
   }
 
   function check(){
@@ -1064,6 +1075,9 @@ document.getElementById('book-list').innerHTML = DATA.booking.map((b,i)=>`
 
   updateProgress();
 })();
+
+// Build itinerary at page load (hidden behind lock screen — gives plan-wrap its full height)
+buildItinerary();
 
 // Survival
 document.getElementById('survival').innerHTML = DATA.survival.map(([k,v])=>`
