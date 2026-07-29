@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andy's Stag — Prague 2026 · QR Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:#D6CAAC;
+    min-height:100vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:2rem;
+    font-family:'Space Mono',ui-monospace,monospace;
+    -webkit-font-smoothing:antialiased;
+  }
+  .card{
+    background:#F4EFE2;
+    border:4px solid #0C1A15;
+    box-shadow:10px 10px 0 #0C1A15;
+    padding:2rem 2rem 1.75rem;
+    max-width:420px;
+    width:100%;
+    text-align:center;
+    position:relative;
+  }
+  /* perforation top */
+  .perf{
+    height:14px;margin:0 -2rem 1.5rem;
+    background-image:radial-gradient(circle at 7px 7px,#D6CAAC 0 6px,transparent 6px);
+    background-size:22px 14px;background-repeat:repeat-x;
+  }
+  .eyebrow{
+    font-size:.62rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+    color:#5A6B60;margin-bottom:.5rem;
+  }
+  .title{
+    font-family:'Alfa Slab One',Georgia,serif;
+    font-size:2.2rem;color:#1F4034;line-height:.95;margin-bottom:.25rem;
+  }
+  .subtitle{
+    font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    color:#E0A32E;margin-bottom:1.5rem;
+  }
+  .qr-wrap{
+    display:inline-block;
+    border:4px solid #0C1A15;
+    box-shadow:5px 5px 0 #E0A32E;
+    margin-bottom:1.25rem;
+    line-height:0;
+  }
+  .qr-wrap img{width:220px;height:220px;display:block}
+  .url{
+    font-size:.6rem;font-weight:700;letter-spacing:.1em;
+    color:#0C1A15;margin-bottom:1.5rem;word-break:break-all;
+    border:2px dashed #D6CAAC;padding:.4rem .5rem;background:#E4DCC6;
+  }
+  /* perf bottom */
+  .perf-bottom{
+    height:14px;margin:1.5rem -2rem 1.25rem;
+    background-image:radial-gradient(circle at 7px 7px,#D6CAAC 0 6px,transparent 6px);
+    background-size:22px 14px;background-repeat:repeat-x;
+  }
+  .forfeit{
+    background:#C0392B;color:#F4EFE2;
+    font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    padding:.6rem .75rem;line-height:1.7;margin-bottom:1.25rem;
+    border:2px solid #0C1A15;
+  }
+  .forfeit strong{color:#FFD4CC;display:block;font-size:.8rem;margin-bottom:.2rem}
+  .rules{list-style:none;text-align:left;counter-reset:r}
+  .rules li{
+    counter-increment:r;position:relative;
+    padding:.4rem 0 .4rem 1.75rem;
+    border-bottom:1px dashed #D6CAAC;
+    font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1F4034;
+  }
+  .rules li:last-child{border-bottom:0}
+  .rules li::before{
+    content:counter(r,decimal-leading-zero);
+    position:absolute;left:0;top:.45rem;
+    font-size:.62rem;color:#C0392B;
+  }
+  .stamp{
+    display:inline-block;
+    font-family:'Alfa Slab One',Georgia,serif;
+    font-size:1.1rem;color:#C0392B;
+    border:3px solid #C0392B;padding:.3rem .8rem;
+    transform:rotate(-4deg);margin-top:1.25rem;
+    letter-spacing:.04em;
+  }
+  @media print{
+    body{background:#F4EFE2;padding:0}
+    .card{box-shadow:none;border:3px solid #0C1A15;max-width:100%}
+    .perf,.perf-bottom{background-image:radial-gradient(circle at 7px 7px,#fff 0 6px,transparent 6px)}
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="perf" aria-hidden="true"></div>
+
+  <p class="eyebrow">Boarding pass · Digital rescue</p>
+  <h1 class="title">Andy's Stag<br>Prague 2026</h1>
+  <p class="subtitle">03 – 06 September · Glasgow → PRG</p>
+
+  <div class="qr-wrap">
+    <img src="data:image/png;base64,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" alt="QR code for Andy's Stag website" width="220" height="220">
+  </div>
+
+  <p class="url">kirky5.github.io/Prague-stag</p>
+
+  <div class="forfeit">
+    <strong>⚠ FORFEIT NOTICE</strong>
+    Anyone who has to use this QR code because they've lost the link buys the first round the next morning.<br>
+    <span style="font-size:.6rem;color:#FFD4CC;letter-spacing:.06em">Tattoo option also available — speak to Rab.</span>
+  </div>
+
+  <div class="perf-bottom" aria-hidden="true"></div>
+
+  <ul class="rules">
+    <li>Scan this code to access the full stag info</li>
+    <li>Flights, flat, tab &amp; full plan all on the site</li>
+    <li>Password needed for the itinerary — ask Rab or Monty</li>
+    <li>Do not show this page to Andy</li>
+  </ul>
+
+  <div class="stamp">CIRCLE OF TRUST</div>
+</div>
+</body>
+</html>
