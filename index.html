@@ -84,6 +84,17 @@ a:hover{color:var(--red)}
 .section--dark .card h3{color:var(--gold)}
 .card p{margin:0 0 .75rem}
 .card p:last-child{margin-bottom:0}
+/* baby photo gallery */
+.gallery-head{margin:2.5rem 0 1.25rem}
+.gallery-title{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,4vw,2.2rem);color:var(--green);line-height:1;margin:0 0 .4rem}
+.gallery-sub{margin:.4rem 0 0;color:var(--ink-soft);max-width:48ch}
+.baby-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.baby-frame{margin:0;position:relative}
+.baby-frame img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;display:block;border:3px solid var(--green-deep);box-shadow:6px 6px 0 var(--green-deep);filter:sepia(15%)}
+.baby-frame figcaption{font-family:var(--data);font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin-top:.5rem;text-align:center}
+@media(max-width:600px){
+  .baby-grid{grid-template-columns:1fr;max-width:320px}
+}
 /* andy snr da card */
 .da-card{grid-column:1;grid-row:2}
 .da-photo{margin:0 0 .85rem;border:3px solid var(--green-deep);box-shadow:4px 4px 0 var(--gold);overflow:hidden;aspect-ratio:16/9}
@@ -338,6 +349,27 @@ a.chip--book:hover{background:var(--green-deep);border-color:var(--green-deep);c
         <blockquote class="bio-quote" style="font-size:1.05rem">"I've heard that the strippers in Prague are gorgeous, I'll have to make an effort, I might even wash my hat."<cite>— Andy Snr, on his Prague preparations</cite></blockquote>
         <p style="font-size:.87rem;color:var(--ink-soft);margin:0">He has also purchased a new pair of brown brogues for the occasion. The man is pulling out all the stops.</p>
       </div>
+    </div>
+
+    <!-- Baby photo gallery -->
+    <div class="gallery-head">
+      <p class="eyebrow">The archives · declassified</p>
+      <h3 class="gallery-title">Early Evidence</h3>
+      <p class="gallery-sub">The smallest male in the Jess family — even then, even now.</p>
+    </div>
+    <div class="baby-grid">
+      <figure class="baby-frame">
+        <img src="Andy_baby1.jpg" alt="Andy — early years">
+        <figcaption>Exhibit A</figcaption>
+      </figure>
+      <figure class="baby-frame">
+        <img src="Andy_baby2.jpg" alt="Andy — early years">
+        <figcaption>Exhibit B</figcaption>
+      </figure>
+      <figure class="baby-frame">
+        <img src="Andy_baby3.jpg" alt="Andy — early years">
+        <figcaption>Exhibit C</figcaption>
+      </figure>
     </div>
   </div>
 </section>
